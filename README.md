@@ -171,3 +171,7 @@ Homer is not open source at the moment. This repository holds the downloads, the
 The macOS and Linux versions include the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Lucide](https://lucide.dev) icons (ISC License). Their license texts come with the download. [THIRD-PARTY.txt](THIRD-PARTY.txt) lists the open source libraries Homer is built with.
 
 The site, servers and files in the pictures are made up.
+
+<a href="https://althunt.io/compare/homer-sftp-vs-winscp" target="_blank" rel="noopener">
+  <img src="https://althunt.io/api/badge/homer-sftp-vs-winscp.svg?style=featured&theme=light" alt="Featured on AltHunt" width="168" height="36" />
+</a>
