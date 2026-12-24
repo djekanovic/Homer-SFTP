@@ -1,0 +1,24 @@
+Homer License
+
+Copyright (c) 2026 djekanovic. All rights reserved, except as stated here.
+
+1. Free to use. You may install and use Homer free of charge, on any number
+   of computers, for personal and for commercial work.
+
+2. Sharing. You may pass on complete, unchanged copies of Homer free of
+   charge, together with this license.
+
+3. Not allowed. You may not sell Homer, or publish changed versions of it,
+   without written permission.
+
+4. Source code. Homer is not open source. This license gives no right to its
+   source code.
+
+5. Libraries. Homer contains open source libraries and fonts, which keep
+   their own licenses. They are listed in THIRD-PARTY.txt at
+   https://github.com/djekanovic/Homer-SFTP. Nothing in this license limits
+   the rights those licenses give you.
+
+6. No warranty. Homer is provided "as is", without warranty of any kind. To
+   the extent the law allows, the author is not liable for any damage or loss
+   of data that comes from using it.

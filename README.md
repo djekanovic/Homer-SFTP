@@ -107,6 +107,12 @@ Tests run against test servers, so if your server behaves oddly, please [open an
 
 Not there yet: FTP and S3, jump hosts, and dragging files out of the window.
 
+## License
+
+Homer is free to use, at home and at work. You may share unchanged copies, but not sell them. See [LICENSE.txt](LICENSE.txt).
+
+Homer is not open source at the moment. This repository holds the downloads, the documentation and the issue list.
+
 ## Credits
 
 The macOS and Linux versions include the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Lucide](https://lucide.dev) icons (ISC License). Their license texts come with the download. [THIRD-PARTY.txt](THIRD-PARTY.txt) lists the open source libraries Homer is built with.
