@@ -63,23 +63,76 @@ Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>Cmd</kbd>+<kbd>K</kbd> on a Mac) and ty
 - **Safe by default:** passwords are kept in Windows Credential Manager, the macOS Keychain or your Linux keyring. Homer shows you a new server's key first and warns you when a known one changes.
 - **Files:** filter a folder, search on the server, and rename, move, delete or change permissions.
 - **Existing files:** replace them, replace only older ones, keep both or skip.
-- **Light:** on Windows it is a single program of about 16 MB, with nothing to install.
+- **Light:** on Windows it is a single program of about 19 MB, with nothing to install.
+- **New versions:** Homer tells you when there is one, with a button that opens the download page. To find out, it only asks this GitHub page for the newest version number. You can turn it off in the settings.
 
 ## Speed
 
+### Compared with WinSCP
+
+Both programs use the same number of connections. The largest gain comes first.
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/speed-dark.png">
-  <img src="images/speed-light.png" alt="Bar chart of transfer times, with the same numbers as the table below" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="images/speed-winscp-dark.png">
+  <img src="images/speed-winscp-light.png" alt="Bar chart of transfer times for Homer and WinSCP, with numbers from the table below" width="100%">
 </picture>
 
-| Transfer | Homer | `sftp.exe` from Windows |
-| --- | ---: | ---: |
-| 256 MB file, upload | 2.5 s | 6.2 s |
-| 256 MB file, download | 0.6 s | 6.5 s |
-| 500 files of 8 KB, upload | 2.2 s | over 45 s, stopped |
-| 500 files of 8 KB, download | 2.6 s | over 45 s, stopped |
+| Transfer | Line | Connections | Homer | WinSCP | Homer is |
+| --- | --- | ---: | ---: | ---: | --- |
+| 250 files of 8 KB, download | 100 Mbit, 40 ms | 4 | 0.66 s | 11.38 s | 17 times as fast |
+| 250 files of 8 KB, upload | 100 Mbit, 40 ms | 4 | 0.52 s | 5.18 s | 10 times as fast |
+| One 256 MB file, download | 1 Gbit, 40 ms | 1 | 2.32 s | 10.78 s | 4.6 times as fast |
+| 250 files of 8 KB, download | 1 Gbit, no delay | 4 | 0.07 s | 0.12 s | 1.7 times as fast |
+| Ten files of 26 MB, download | 1 Gbit, 40 ms | 4 | 2.40 s | 4.01 s | 1.7 times as fast |
+| 250 files of 8 KB, upload | 1 Gbit, no delay | 4 | 0.08 s | 0.10 s | 1.3 times as fast |
+| Ten files of 26 MB, upload | 1 Gbit, 40 ms | 4 | 2.47 s | 3.00 s | 1.2 times as fast |
+| One 256 MB file, upload | 1 Gbit, 40 ms | 1 | 5.67 s | 5.87 s | about the same |
+| One 64 MB file, download | 100 Mbit, 40 ms | 1 | 5.50 s | 5.59 s | about the same |
+| One 64 MB file, upload | 100 Mbit, 40 ms | 1 | 5.57 s | 5.61 s | about the same |
 
-Measured on 23 December 2026 on one Windows 11 PC, against a local test server with a 40 ms delay added to imitate a server in another country. Your numbers depend on your connection and your server.
+When the line itself is the limit, as with one large file on 100 Mbit, no program can be much faster than another. Homer gains the most when many small files go to a server that is far away.
+
+<details>
+<summary>The same transfers with 1 and with 10 connections</summary>
+
+| Transfer | Line | Connections | Homer | WinSCP |
+| --- | --- | ---: | ---: | ---: |
+| 250 files of 8 KB, download | 100 Mbit, 40 ms | 1 | 0.70 s | 44.34 s |
+| 250 files of 8 KB, upload | 100 Mbit, 40 ms | 1 | 0.53 s | 20.73 s |
+| 250 files of 8 KB, download | 100 Mbit, 40 ms | 10 | 0.66 s | 4.47 s |
+| 250 files of 8 KB, download | 1 Gbit, no delay | 1 | 0.07 s | 0.41 s |
+| 250 files of 8 KB, upload | 100 Mbit, 40 ms | 10 | 0.53 s | 2.06 s |
+| 250 files of 8 KB, upload | 1 Gbit, no delay | 1 | 0.12 s | 0.33 s |
+| 250 files of 8 KB, upload | 1 Gbit, no delay | 10 | 0.07 s | 0.08 s |
+| 250 files of 8 KB, download | 1 Gbit, no delay | 10 | 0.07 s | 0.08 s |
+| Ten files of 26 MB, upload | 1 Gbit, 40 ms | 10 | 2.34 s | 2.38 s |
+| Ten files of 26 MB, download | 1 Gbit, 40 ms | 10 | 2.40 s | 2.44 s |
+
+</details>
+
+### Compared with `sftp.exe` from Windows
+
+`sftp.exe` always uses one connection. Homer ran as it comes, with four.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/speed-sftp-dark.png">
+  <img src="images/speed-sftp-light.png" alt="Bar chart of transfer times for Homer and sftp.exe, with the same numbers as the table below" width="100%">
+</picture>
+
+| Transfer | Line | Homer | `sftp.exe` | Homer is |
+| --- | --- | ---: | ---: | --- |
+| 250 files of 8 KB, upload | 100 Mbit, 40 ms | 0.52 s | 41.2 s | 79 times as fast |
+| 250 files of 8 KB, download | 100 Mbit, 40 ms | 0.66 s | 41.6 s | 63 times as fast |
+| One 256 MB file, download | 1 Gbit, 40 ms | 2.31 s | 5.81 s | 2.5 times as fast |
+| One 256 MB file, upload | 1 Gbit, 40 ms | 2.41 s | 5.60 s | 2.3 times as fast |
+
+With one connection only, Homer needs 5.67 s for the last upload, so there the gain comes from using several.
+
+### How it was measured
+
+On 24 December 2026, on one Windows 11 PC, with Homer 0.1.1 and WinSCP 6.7.2 in its factory settings. The server was a test server on the same PC, behind a line held to a fixed speed. The 40 ms delay imitates a server in another country.
+
+Every program was logged in before the clock started, copied the same files, and had each copy checked against the original. WinSCP was run from its command line, which has one connection, so four connections are four WinSCPs that share the files. The numbers are medians. Yours depend on your connection and your server.
 
 ## Install
 
@@ -87,10 +140,10 @@ Get the file for your computer from the [latest release](https://github.com/djek
 
 | System | File | How |
 | --- | --- | --- |
-| Windows 10 and 11, 64-bit | [`Homer-0.1.0-windows-x64.zip`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.0/Homer-0.1.0-windows-x64.zip) | Unzip it and open `Homer.exe` |
-| macOS 11 or later, Apple silicon and Intel | [`Homer-0.1.0-macos-universal.dmg`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.0/Homer-0.1.0-macos-universal.dmg) | Open it and drag Homer to Applications |
-| Ubuntu 22.04, Debian 12 or later, 64-bit | [`Homer-0.1.0-linux-x64.deb`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.0/Homer-0.1.0-linux-x64.deb) | `sudo apt install ./Homer-0.1.0-linux-x64.deb` |
-| Other Linux with glibc 2.35 or later, 64-bit | [`Homer-0.1.0-linux-x64.tar.gz`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.0/Homer-0.1.0-linux-x64.tar.gz) | Unpack it and run `./homer` |
+| Windows 10 and 11, 64-bit | [`Homer-0.1.1-windows-x64.zip`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.1/Homer-0.1.1-windows-x64.zip) | Unzip it and open `Homer.exe` |
+| macOS 11 or later, Apple silicon and Intel | [`Homer-0.1.1-macos-universal.dmg`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.1/Homer-0.1.1-macos-universal.dmg) | Open it and drag Homer to Applications |
+| Ubuntu 22.04, Debian 12 or later, 64-bit | [`Homer-0.1.1-linux-x64.deb`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.1/Homer-0.1.1-linux-x64.deb) | `sudo apt install ./Homer-0.1.1-linux-x64.deb` |
+| Other Linux with glibc 2.35 or later, 64-bit | [`Homer-0.1.1-linux-x64.tar.gz`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.1/Homer-0.1.1-linux-x64.tar.gz) | Unpack it and run `./homer` |
 
 Homer is not signed yet, so your system asks before it opens it the first time:
 
@@ -101,9 +154,9 @@ Homer is not signed yet, so your system asks before it opens it the first time:
 
 ## Status
 
-Homer is at version 0.1.0, its first release. Windows is where it was made and used the most. The macOS and Linux versions are new: each one passes the same automated tests, but few people have used them so far.
+Homer is at version 0.1.1 and still young. Windows is where it was made and used the most. The macOS and Linux versions are new: each one passes the same automated tests, but few people have used them so far.
 
-Tests run against test servers, so if your server behaves oddly, please [open an issue](https://github.com/djekanovic/Homer-SFTP/issues) and say which server software it runs.
+The tests run against test servers, one of them OpenSSH, the most common server on Linux. If your server behaves oddly, please [open an issue](https://github.com/djekanovic/Homer-SFTP/issues) and say which server software it runs.
 
 Not there yet: FTP and S3, jump hosts, and dragging files out of the window.
 
