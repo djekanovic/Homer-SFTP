@@ -61,6 +61,7 @@ Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>Cmd</kbd>+<kbd>K</kbd> on a Mac) and ty
 - **Sites:** save your servers and open several at once in tabs. Bring your sites over from WinSCP (on Windows) or from your SSH config.
 - **Sign in** with a password, a key file, an SSH agent or a two-step code.
 - **Safe by default:** passwords are kept in Windows Credential Manager, the macOS Keychain or your Linux keyring. Homer shows you a new server's key first and warns you when a known one changes.
+- **Drag and drop** files and folders between your computer and the server, or drop them in from Explorer.
 - **Files:** filter a folder, search on the server, and rename, move, delete or change permissions.
 - **Existing files:** replace them, replace only older ones, keep both or skip.
 - **Light:** on Windows it is a single program of about 19 MB, with nothing to install.
@@ -158,7 +159,7 @@ Homer is at version 0.1.1 and still young. Windows is where it was made and used
 
 The tests run against test servers, one of them OpenSSH, the most common server on Linux. If your server behaves oddly, please [open an issue](https://github.com/djekanovic/Homer-SFTP/issues) and say which server software it runs.
 
-Not there yet: FTP and S3, jump hosts, and dragging files out of the window.
+Not there yet: FTP and S3, jump hosts, and dragging files from Homer straight to the desktop or a folder in Explorer.
 
 ## License
 
