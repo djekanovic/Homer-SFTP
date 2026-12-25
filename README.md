@@ -142,10 +142,10 @@ Get the file for your computer from the [latest release](https://github.com/djek
 
 | System | File | How |
 | --- | --- | --- |
-| Windows 10 and 11, 64-bit | [`Homer-0.1.2-windows-x64.zip`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.2/Homer-0.1.2-windows-x64.zip) | Unzip it and open `Homer.exe` |
-| macOS 11 or later, Apple silicon and Intel | [`Homer-0.1.2-macos-universal.dmg`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.2/Homer-0.1.2-macos-universal.dmg) | Open it and drag Homer to Applications |
-| Ubuntu 22.04, Debian 12 or later, 64-bit | [`Homer-0.1.2-linux-x64.deb`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.2/Homer-0.1.2-linux-x64.deb) | `sudo apt install ./Homer-0.1.2-linux-x64.deb` |
-| Other Linux with glibc 2.35 or later, 64-bit | [`Homer-0.1.2-linux-x64.tar.gz`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.2/Homer-0.1.2-linux-x64.tar.gz) | Unpack it and run `./homer` |
+| Windows 10 and 11, 64-bit | [`Homer-0.1.3-windows-x64.zip`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.3/Homer-0.1.3-windows-x64.zip) | Unzip it and open `Homer.exe` |
+| macOS 11 or later, Apple silicon and Intel | [`Homer-0.1.3-macos-universal.dmg`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.3/Homer-0.1.3-macos-universal.dmg) | Open it and drag Homer to Applications |
+| Ubuntu 22.04, Debian 12 or later, 64-bit | [`Homer-0.1.3-linux-x64.deb`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.3/Homer-0.1.3-linux-x64.deb) | `sudo apt install ./Homer-0.1.3-linux-x64.deb` |
+| Other Linux with glibc 2.35 or later, 64-bit | [`Homer-0.1.3-linux-x64.tar.gz`](https://github.com/djekanovic/Homer-SFTP/releases/download/v0.1.3/Homer-0.1.3-linux-x64.tar.gz) | Unpack it and run `./homer` |
 
 Homer is not signed yet, so your system asks before it opens it the first time:
 
@@ -156,7 +156,7 @@ Homer is not signed yet, so your system asks before it opens it the first time:
 
 ## Status
 
-Homer is at version 0.1.2 and still young. Windows is where it was made and used the most. The macOS and Linux versions are new: each one passes the same automated tests, but few people have used them so far.
+Homer is at version 0.1.3 and still young. Windows is where it was made and used the most. The macOS and Linux versions are new: each one passes the same automated tests, but few people have used them so far.
 
 The tests run against test servers, one of them OpenSSH, the most common server on Linux. If your server behaves oddly, please [open an issue](https://github.com/djekanovic/Homer-SFTP/issues) and say which server software it runs.
 
